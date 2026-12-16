@@ -1,0 +1,13 @@
+.env
+.venv
+__pycache__
+.pytest_cache
+storage/*
+!storage/.gitkeep
+data/*
+!data/.gitkeep
+backups
+credentials_*.csv
+*.ipynb
+
+examples/users.csv

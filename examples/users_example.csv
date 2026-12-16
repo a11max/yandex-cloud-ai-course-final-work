@@ -1,0 +1,4 @@
+login,display_name,daily_limit,monthly_limit,monthly_token_limit,is_active
+student001,Иван Иванов,30,500,,true
+student002,Пётр Петров,30,500,,true
+researcher001,Научный сотрудник,60,1000,150000,true

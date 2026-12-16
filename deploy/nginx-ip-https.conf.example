@@ -1,0 +1,57 @@
+# Финальная Nginx-конфигурация. Сертификат выпускается Certbot для IP 158.160.175.155.
+# Сверьте пути к fullchain.pem и privkey.pem с выводом: sudo certbot certificates
+
+server {
+    listen 80;
+    server_name 158.160.175.155;
+
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+        default_type text/plain;
+    }
+
+    location = /rag_web_assistant {
+        return 301 https://$host/rag_web_assistant/;
+    }
+
+    location /rag_web_assistant/ {
+        return 301 https://$host$request_uri;
+    }
+
+    location / {
+        return 404;
+    }
+}
+
+server {
+    listen 443 ssl;
+    server_name 158.160.175.155;
+
+    ssl_certificate     /etc/letsencrypt/live/158.160.175.155/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/158.160.175.155/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    client_max_body_size 2m;
+    proxy_read_timeout 240s;
+    proxy_connect_timeout 10s;
+    proxy_send_timeout 240s;
+
+    location = /rag_web_assistant {
+        return 301 /rag_web_assistant/;
+    }
+
+    location /rag_web_assistant/ {
+        # URI со слешем после порта удаляет префикс /rag_web_assistant/ перед FastAPI.
+        proxy_pass http://127.0.0.1:8000/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_set_header X-Forwarded-Prefix /rag_web_assistant;
+    }
+
+    location / {
+        return 404;
+    }
+}

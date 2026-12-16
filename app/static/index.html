@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <base href="__APP_BASE_PATH__/">
+  <title>Максименко А.Н.</title>
+  <link rel="stylesheet" href="static/style.css?v=1.2.0">
+  <script src="static/markdown.js?v=1.2.0" defer></script>
+  <script src="static/app.js?v=1.2.0" defer></script>
+</head>
+<body class="app-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark small">МА</div>
+        <div><strong>Максименко А.Н.</strong><span>База знаний</span></div>
+      </div>
+      <button id="new-chat" class="new-chat-button" type="button"><span>＋</span> Новый диалог</button>
+      <div class="sidebar-label">История диалогов</div>
+      <nav id="conversation-list" class="conversation-list" aria-label="История диалогов"></nav>
+      <div class="sidebar-bottom">
+        <div class="account-card">
+          <div class="avatar" id="avatar">П</div>
+          <div class="account-info"><strong id="display-name">Пользователь</strong><span id="login-name">login</span></div>
+          <button id="logout-button" class="icon-button" type="button" title="Выйти" aria-label="Выйти">↗</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div><strong id="current-title">Новый диалог</strong><span class="online-dot"></span></div>
+        <button id="change-password-open" class="text-button" type="button">Изменить пароль</button>
+      </header>
+
+      <section class="quota-strip" aria-label="Использование квот">
+        <div class="quota-block">
+          <div class="quota-heading"><span>Сегодня</span><strong id="daily-value">0 / 30</strong></div>
+          <div class="quota-track"><div id="daily-bar" class="quota-fill daily-fill"></div></div>
+        </div>
+        <div class="quota-block">
+          <div class="quota-heading"><span>Этот месяц</span><strong id="monthly-value">0 / 500</strong></div>
+          <div class="quota-track"><div id="monthly-bar" class="quota-fill monthly-fill"></div></div>
+        </div>
+        <div class="token-summary" id="token-summary">Токены за месяц: 0</div>
+      </section>
+
+      <section id="chat-scroll" class="chat-scroll">
+        <div id="welcome" class="welcome-panel">
+          <div class="welcome-icon">МА</div>
+          <h1>Максименко А.Н.</h1>
+          <p>Можно спрашивать о расписании, лабораторных работах, материалах базы знаний и актуальной информации в интернете. Ассистент покажет этапы поиска и обработки запроса.</p>
+          <div class="suggestion-grid">
+            <button class="suggestion" type="button" data-prompt="Сделай краткий обзор основных тем в базе знаний.">Что есть в базе знаний?</button>
+            <button class="suggestion" type="button" data-prompt="Найди лабораторную работу № 1 и объясни, какие задания в ней нужно выполнить.">Найти лабораторную работу № 1</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" aria-live="polite"></div>
+      </section>
+
+      <div class="composer-area">
+        <form id="chat-form" class="composer">
+          <textarea id="message-input" rows="1" maxlength="10000" placeholder="Напишите вопрос по базе знаний..." aria-label="Ваш вопрос"></textarea>
+          <button id="send-button" class="send-button" type="submit" aria-label="Отправить" title="Отправить">↑</button>
+        </form>
+        <div class="composer-hint">Ассистент использует расписание, локальные файлы лабораторных, базу знаний и веб-поиск. Важные сведения проверяйте по источникам.</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="password-modal" class="modal-backdrop" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="password-title">
+      <button id="password-close" class="modal-close" type="button" aria-label="Закрыть">×</button>
+      <h2 id="password-title">Изменение пароля</h2>
+      <p class="muted">Пароль должен содержать не менее 12 символов.</p>
+      <form id="password-form">
+        <label for="current-password">Текущий пароль</label>
+        <input id="current-password" type="password" autocomplete="current-password" required>
+        <label for="new-password">Новый пароль</label>
+        <input id="new-password" type="password" autocomplete="new-password" minlength="12" required>
+        <label for="repeat-password">Повторите новый пароль</label>
+        <input id="repeat-password" type="password" autocomplete="new-password" minlength="12" required>
+        <button class="primary-button full-width" type="submit">Сохранить пароль</button>
+        <div id="password-error" class="form-error" role="alert" hidden></div>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

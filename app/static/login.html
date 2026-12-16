@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <base href="__APP_BASE_PATH__/">
+  <title>Вход — Максименко А.Н.</title>
+  <link rel="stylesheet" href="static/style.css?v=1.1.1">
+  <script src="static/login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="brand-mark">МА</div>
+    <h1>Максименко А.Н.</h1>
+    <p class="muted">Войдите с помощью выданных вам логина и пароля.</p>
+    <form id="login-form" autocomplete="on">
+      <label for="login">Логин</label>
+      <input id="login" name="username" autocomplete="username" required maxlength="128" autofocus>
+      <label for="password">Пароль</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="256">
+      <button class="primary-button full-width" type="submit">Войти</button>
+      <div id="login-error" class="form-error" role="alert" hidden></div>
+    </form>
+    <p class="login-footnote">Самостоятельная регистрация отключена. Для получения доступа обратитесь к администратору сервиса.</p>
+  </main>
+</body>
+</html>
